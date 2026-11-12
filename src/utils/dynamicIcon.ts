@@ -1,23 +1,22 @@
 import { AppSettings } from '../types';
 
+export const DIGITEK_LOGO_URL = '/pwa-512x512.png';
+
 /**
  * Dynamically updates document favicon, apple-touch-icon, and Web App Manifest
- * to match the company logo and company name configured in Pengaturan.
+ * to match the official DigiTek application identity (independent of company letterhead logo).
  */
-export function updateDynamicAppIdentity(settings: AppSettings): void {
-  const companyName = settings.namaPerusahaan?.trim() || 'DPT AlaDin';
-  const logoUrl = settings.logoUrl?.trim() || '';
-
+export function updateDynamicAppIdentity(_settings?: AppSettings): void {
   // 1. Update Document Title & Meta Tags
-  document.title = 'DPT-AlaDin - Manajemen Pekerjaan & Honor Teknisi';
+  document.title = 'DigiTek - Digitalisasi Gaji & Pekerjaan Teknisi';
 
   const metaAppName = document.querySelector<HTMLMetaElement>("meta[name='application-name']");
-  if (metaAppName) metaAppName.content = 'DPT-AlaDin';
+  if (metaAppName) metaAppName.content = 'DigiTek';
 
   const metaAppleTitle = document.querySelector<HTMLMetaElement>("meta[name='apple-mobile-web-app-title']");
-  if (metaAppleTitle) metaAppleTitle.content = 'DPT-AlaDin';
+  if (metaAppleTitle) metaAppleTitle.content = 'DigiTek';
 
-  const activeIconSrc = logoUrl || '/pwa-192x192.png';
+  const activeIconSrc = DIGITEK_LOGO_URL;
 
   // 2. Update Favicon & Apple Touch Icons
   const iconRels = [

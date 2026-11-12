@@ -260,7 +260,7 @@ export const DEFAULT_GOOGLE_APPS_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbyVyW9TxnWgCAQLS-sehGPay574Vnne2Fhn8t-mKqTX3PlvBwpS8kEbLzFF31dSaUj5/exec';
 
 const initialSettings: AppSettings = {
-  namaPerusahaan: 'DPT AlaDin',
+  namaPerusahaan: 'DigiTek',
   alamatPerusahaan: 'Jl. Utama RT/RW Net No. 88, Jakarta East',
   logoUrl: 'https://lh3.googleusercontent.com/d/15UkXvneSLPZbr3JxQQn0j6Qwy50uoRBz',
   adminUsername: 'admin',

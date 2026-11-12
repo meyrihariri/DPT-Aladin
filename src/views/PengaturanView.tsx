@@ -127,7 +127,7 @@ const PengaturanViewComponent: React.FC<PengaturanViewProps> = ({
     setWaTestResult(null);
 
     try {
-      const msg = `🔔 *[UJI COBA NOTIFIKASI]*\n\nHalo Teknisi! Ini adalah pesan uji coba integrasi WhatsApp Gateway dari ${form.namaPerusahaan || 'DPT-AlaDin RT/RW Net'}.\n\nNotifikasi planning tugas baru akan dikirim secara otomatis ke nomor ini saat admin membuat planning.`;
+      const msg = `🔔 *[UJI COBA NOTIFIKASI]*\n\nHalo Teknisi! Ini adalah pesan uji coba integrasi WhatsApp Gateway dari ${form.namaPerusahaan || 'DigiTek RT/RW Net'}.\n\nNotifikasi planning tugas baru akan dikirim secara otomatis ke nomor ini saat admin membuat planning.`;
       const res = await NotificationService.sendWhatsAppViaGateway(testPhone, msg, form);
       setWaTestResult(res);
     } catch (err: any) {
@@ -167,7 +167,7 @@ const PengaturanViewComponent: React.FC<PengaturanViewProps> = ({
     const cleanedForm: AppSettings = {
       ...targetForm,
       logoUrl: logoUrlToSave,
-      namaPerusahaan: targetForm.namaPerusahaan?.trim() || 'DPT AlaDin',
+      namaPerusahaan: targetForm.namaPerusahaan?.trim() || 'DigiTek',
       adminUsername: targetForm.adminUsername?.trim() || 'admin',
       adminPassword: targetForm.adminPassword?.trim() || 'admin123',
       googleAppsScriptUrl: targetForm.googleAppsScriptUrl?.trim() || '',
@@ -409,10 +409,10 @@ const PengaturanViewComponent: React.FC<PengaturanViewProps> = ({
                     type="text"
                     value={form.namaPerusahaan}
                     onChange={e => setForm({ ...form, namaPerusahaan: e.target.value })}
-                    placeholder="Contoh: DPT AlaDin"
+                    placeholder="Contoh: AlbiDigital / RT-RW Net"
                     className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-maroon-500 focus:outline-none"
                   />
-                  <p className="text-[10px] text-slate-400 mt-1">Digunakan sebagai judul kop resmi slip honor dan banner aplikasi.</p>
+                  <p className="text-[10px] text-slate-400 mt-1">Digunakan sebagai judul kop resmi slip honor dan sub-judul perusahaan.</p>
                 </div>
 
                 <div>
@@ -433,8 +433,8 @@ const PengaturanViewComponent: React.FC<PengaturanViewProps> = ({
               <div className="flex items-center space-x-2 border-b border-slate-100 pb-3">
                 <Sparkles className="w-5 h-5 text-amber-500" />
                 <div>
-                  <h3 className="font-bold text-slate-900 text-sm">Logo Perusahaan & Ikon Aplikasi (PWA)</h3>
-                  <p className="text-[11px] text-slate-500">Logo otomatis disinkronkan ke Web App Manifest HP, Favicon, dan Kop Surat Cetak.</p>
+                  <h3 className="font-bold text-slate-900 text-sm">Logo Perusahaan (Khusus Kop Surat)</h3>
+                  <p className="text-[11px] text-slate-500">Logo perusahaan ini hanya digunakan pada Kop Surat Cetak Laporan PDF & Slip Gaji Teknisi.</p>
                 </div>
               </div>
 
@@ -448,7 +448,7 @@ const PengaturanViewComponent: React.FC<PengaturanViewProps> = ({
                     )}
                   </div>
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">
-                    Preview Ikon Layar HP
+                    Preview Logo Kop Surat
                   </span>
                 </div>
 
@@ -503,10 +503,10 @@ const PengaturanViewComponent: React.FC<PengaturanViewProps> = ({
                   <div className="p-3 bg-blue-50/80 border border-blue-100 rounded-xl text-[11px] text-blue-900 space-y-1">
                     <p className="font-bold flex items-center space-x-1 text-blue-700">
                       <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                      <span>Otomatis Sinkron ke Seluruh Fitur:</span>
+                      <span>Penggunaan Logo Perusahaan:</span>
                     </p>
                     <p className="text-slate-600 text-[10px]">
-                      Logo yang tersimpan otomatis menjadi ikon aplikasi saat teknisi menambahkan aplikasi ke layar utama (Add to Home Screen), serta muncul pada kop surat cetak PDF.
+                      Logo perusahaan yang diunggah di sini khusus ditampilkan pada Kop Surat resmi (Slip Gaji & Laporan PDF). Sedangkan logo aplikasi, tab browser, dan halaman Login menggunakan logo resmi DigiTek.
                     </p>
                   </div>
                 </div>
@@ -1186,7 +1186,7 @@ const PengaturanViewComponent: React.FC<PengaturanViewProps> = ({
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-base">Google Sheets Live Database Integration</h3>
-                    <p className="text-xs text-slate-500">Sinkronisasi dua arah real-time antara aplikasi DPT dengan spreadsheet Google Sheets Anda.</p>
+                    <p className="text-xs text-slate-500">Sinkronisasi dua arah real-time antara aplikasi DigiTek dengan spreadsheet Google Sheets Anda.</p>
                   </div>
                 </div>
 

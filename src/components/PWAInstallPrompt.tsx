@@ -22,8 +22,7 @@ interface PWAInstallPromptProps {
 }
 
 export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({
-  appName = 'DPT-AlaDin',
-  logoUrl
+  appName = 'DigiTek'
 }) => {
   const [isInstalled, setIsInstalled] = useState<boolean>(() => pwaManager.isInstalled());
   const [hasPrompt, setHasPrompt] = useState<boolean>(() => pwaManager.isInstallPromptAvailable());
@@ -81,7 +80,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({
     setDismissedBanner(true);
   };
 
-  const appIconSrc = logoUrl || '/icon.svg';
+  const appIconSrc = '/pwa-512x512.png';
 
   return (
     <>
@@ -294,7 +293,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({
                       <div className="text-xs">
                         <p className="font-bold text-white">Melalui Menu Titik Tiga (⋮) Browser Chrome / Edge</p>
                         <p className="text-slate-300 text-[11px] mt-1 leading-relaxed">
-                          Klik ikon <strong>Titik Tiga (⋮)</strong> di sudut kanan atas browser &gt; pilih menu <strong>"Simpan dan Bagikan" (Save and Share)</strong> &gt; klik <strong>"Instal DPT-AlaDin - Manajemen Pekerjaan & Honor Teknisi..."</strong>.
+                          Klik ikon <strong>Titik Tiga (⋮)</strong> di sudut kanan atas browser &gt; pilih menu <strong>"Simpan dan Bagikan" (Save and Share)</strong> &gt; klik <strong>"Instal DigiTek - Manajemen Pekerjaan & Honor Teknisi..."</strong>.
                         </p>
                       </div>
                     </div>

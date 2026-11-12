@@ -935,7 +935,7 @@ const HitungRekapHonorViewComponent: React.FC<HitungRekapHonorViewProps> = ({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `rekap_honor_dpt_aladin_${startDate}_sd_${endDate}.csv`);
+    link.setAttribute('download', `rekap_honor_digitek_${startDate}_sd_${endDate}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

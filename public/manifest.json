@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "short_name": "DPT-AlaDin",
-  "name": "DPT-AlaDin - Manajemen Pekerjaan & Honor Teknisi",
-  "description": "Aplikasi Manajemen Pekerjaan & Honor Teknisi RT/RW Net",
+  "short_name": "DigiTek",
+  "name": "DigiTek - Digitalisasi Gaji & Pekerjaan Teknisi",
+  "description": "Digitalisasi Gaji & Pekerjaan Teknisi",
   "icons": [
     {
       "src": "/pwa-512x512.png",
@@ -34,14 +34,14 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "DPT AlaDin Desktop Dashboard"
+      "label": "DigiTek Desktop Dashboard"
     },
     {
       "src": "/mobile-screenshot.png",
       "sizes": "640x1136",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "DPT AlaDin Mobile Teknisi"
+      "label": "DigiTek Mobile Teknisi"
     }
   ],
   "shortcuts": [

@@ -161,7 +161,7 @@ const ApprovalAbsensiViewComponent: React.FC<ApprovalAbsensiViewProps> = ({
           return true;
         }
         // Fallback: check technician's assigned server in employees list
-        const empList = employees && employees.length > 0 ? employees : StorageService.getEmployees();
+        const empList = StorageService.getEmployees();
         const techEmp = empList.find(e =>
           e.id === a.teknisiId ||
           (e.namaLengkap && a.teknisiNama && e.namaLengkap.toLowerCase().trim() === a.teknisiNama.toLowerCase().trim())

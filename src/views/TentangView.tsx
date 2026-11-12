@@ -27,9 +27,8 @@ interface TentangViewProps {
   currentUser?: Employee | null;
 }
 
-export const TentangView: React.FC<TentangViewProps> = ({ settings, currentUser }) => {
-  const appName = settings?.namaPerusahaan || 'DPT-AlaDin';
-  const logoUrl = settings?.logoUrl;
+export const TentangView: React.FC<TentangViewProps> = () => {
+  const appName = 'DigiTek';
 
   return (
     <div className="space-y-6 pb-24 max-w-5xl mx-auto animate-in fade-in duration-200">
@@ -40,12 +39,8 @@ export const TentangView: React.FC<TentangViewProps> = ({ settings, currentUser 
 
         <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-3.5">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/20 flex items-center justify-center shrink-0 shadow-inner overflow-hidden">
-              {logoUrl ? (
-                <img src={logoUrl} alt={appName} className="w-full h-full object-cover" />
-              ) : (
-                <Layers className="w-6 h-6 sm:w-7 sm:h-7 text-rose-200" />
-              )}
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border border-white/20 flex items-center justify-center shrink-0 shadow-inner overflow-hidden p-1">
+              <img src="/pwa-512x512.png" alt={appName} className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -57,7 +52,7 @@ export const TentangView: React.FC<TentangViewProps> = ({ settings, currentUser 
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-rose-100/90 mt-0.5">
-                {appName} • Sistem Manajemen Pekerjaan & Honor Presensi Teknisi
+                {appName} • Digitalisasi Gaji &amp; Pekerjaan Teknisi
               </p>
             </div>
           </div>
@@ -143,7 +138,7 @@ export const TentangView: React.FC<TentangViewProps> = ({ settings, currentUser 
         {/* Overview Box */}
         <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-2.5">
           <p>
-            <strong className="text-slate-900 font-bold">{appName}</strong> (Daftar Pekerjaan & Presensi Teknisi AlaDin) adalah aplikasi manajemen lapangan dan otomasi penggajian yang dibangun untuk mempermudah koordinasi antara <em>Administrator</em>, <em>Penanggungjawab Server</em>, dan <em>Teknisi Jaringan</em>.
+            <strong className="text-slate-900 font-bold">{appName}</strong> (Digitalisasi Gaji & Pekerjaan Teknisi) adalah aplikasi manajemen lapangan dan otomasi penggajian yang dibangun untuk mempermudah koordinasi antara <em>Administrator</em>, <em>Penanggungjawab Server</em>, dan <em>Teknisi Jaringan</em>.
           </p>
           <p>
             Aplikasi ini mendigitalkan seluruh alur kerja harian—mulai dari pembagian tugas kerja (planning), pencatatan hasil kerja lapangan, verifikasi kehadiran dengan selfie dan radius GPS server, hingga perhitungan honor transparan dengan rincian honor dasar, insentif titik, panjang kabel, lembur kerja, uang bensin/transport, kasbon/potongan, dan slip gaji digital.

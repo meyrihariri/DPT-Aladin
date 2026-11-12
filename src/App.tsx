@@ -2939,8 +2939,8 @@ export default function App() {
 
           {/* PWA Installation Banner / Prompt */}
           <PWAInstallPrompt
-            appName={settings.namaAplikasi || 'DPT-AlaDin'}
-            logoUrl={settings.logoUrl}
+            appName="DigiTek"
+            logoUrl="/pwa-512x512.png"
           />
 
           {/* Unified Input Job Modal (Triggered by BottomNav center button or Technician actions) */}

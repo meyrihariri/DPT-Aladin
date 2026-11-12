@@ -47,10 +47,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     return clean;
   })();
 
-  const forgotMessage = "Halo Admin, saya lupa informasi login (username/password) akun saya di aplikasi DPT-AlaDin. Mohon bantuannya.";
+  const forgotMessage = "Halo Admin, saya lupa informasi login (username/password) akun saya di aplikasi DigiTek. Mohon bantuannya.";
   const forgotWaUrl = `https://api.whatsapp.com/send?phone=${adminPhone}&text=${encodeURIComponent(forgotMessage)}`;
 
-  const supportMessage = "Halo Admin, saya membutuhkan bantuan akun login aplikasi DPT-AlaDin.";
+  const supportMessage = "Halo Admin, saya membutuhkan bantuan akun login aplikasi DigiTek.";
   const supportWaUrl = `https://api.whatsapp.com/send?phone=${adminPhone}&text=${encodeURIComponent(supportMessage)}`;
 
   const findEmployeeMatch = (list: Employee[], inputUser: string, inputPass: string) => {
@@ -133,16 +133,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       {/* Login Card - Simple, Sleek, Maroon Theme */}
       <div className="w-full max-w-[390px] bg-white rounded-3xl p-7 sm:p-9 shadow-2xl border border-slate-100 flex flex-col items-center animate-in fade-in zoom-in-95 duration-200">
         
-        {/* Brand / Logo Container */}
-        <div className="w-20 h-20 rounded-2xl bg-maroon-50 border border-maroon-100 flex items-center justify-center mb-4 p-2 shadow-2xs overflow-hidden">
-          {settings?.logoUrl ? (
-            <img src={settings.logoUrl} alt="Logo" className="max-h-full max-w-full object-contain" />
-          ) : (
-            <div className="text-center">
-              <span className="font-black text-xl text-maroon-800 tracking-tight block">DPT</span>
-              <span className="text-[10px] font-bold text-maroon-600 uppercase tracking-widest block -mt-1">AlaDin</span>
-            </div>
-          )}
+        {/* Brand / Logo Container (Official DigiTek Logo) */}
+        <div className="w-24 h-24 rounded-2xl bg-white border border-slate-100 flex items-center justify-center mb-4 p-1.5 shadow-xs overflow-hidden">
+          <img
+            src="/pwa-512x512.png"
+            alt="Logo DigiTek"
+            className="w-full h-full object-contain"
+          />
         </div>
 
         {/* Title & Description */}

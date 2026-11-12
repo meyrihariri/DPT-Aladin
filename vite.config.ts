@@ -13,6 +13,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         manifestFilename: 'manifest.json',
         includeAssets: [
+          'logo-digitek.png',
           'pwa-512x512.png',
           'pwa-192x192.png',
           'pwa-maskable-512x512.png',
@@ -24,9 +25,9 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'DPT-AlaDin - Manajemen Pekerjaan & Honor Teknisi',
-          short_name: 'DPT-AlaDin',
-          description: 'Aplikasi Manajemen Pekerjaan & Honor Teknisi RT/RW Net',
+          name: 'DigiTek - Digitalisasi Gaji & Pekerjaan Teknisi',
+          short_name: 'DigiTek',
+          description: 'Digitalisasi Gaji & Pekerjaan Teknisi',
           theme_color: '#800020',
           background_color: '#0F172A',
           display: 'standalone',
@@ -65,14 +66,14 @@ export default defineConfig(() => {
               sizes: '1280x720',
               type: 'image/png',
               form_factor: 'wide',
-              label: 'DPT AlaDin Desktop Dashboard'
+              label: 'DigiTek Desktop Dashboard'
             },
             {
               src: '/mobile-screenshot.png',
               sizes: '640x1136',
               type: 'image/png',
               form_factor: 'narrow',
-              label: 'DPT AlaDin Mobile Teknisi'
+              label: 'DigiTek Mobile Teknisi'
             }
           ],
           shortcuts: [

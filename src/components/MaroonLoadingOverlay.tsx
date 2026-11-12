@@ -93,24 +93,13 @@ export const MaroonLoadingOverlay: React.FC<MaroonLoadingOverlayProps> = ({
             />
           </svg>
 
-          {/* Inner Circle Badge with Company Logo */}
-          <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white shadow-xl flex items-center justify-center p-2.5 border-2 border-white/60 overflow-hidden">
-            {logoUrl ? (
-              <img
-                src={logoUrl}
-                alt={companyName || 'Logo Perusahaan'}
-                className="w-full h-full object-contain pointer-events-none"
-                crossOrigin="anonymous"
-                onError={(e) => {
-                  (e.target as HTMLElement).style.display = 'none';
-                }}
-              />
-            ) : (
-              <div className="flex flex-col items-center justify-center text-maroon-800">
-                <span className="font-black text-sm tracking-tighter">DPT</span>
-                <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">ALADIN</span>
-              </div>
-            )}
+          {/* Inner Circle Badge with DigiTek Logo */}
+          <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white shadow-xl flex items-center justify-center p-1.5 border-2 border-white/60 overflow-hidden">
+            <img
+              src="/pwa-512x512.png"
+              alt="Logo DigiTek"
+              className="w-full h-full object-contain pointer-events-none"
+            />
           </div>
         </div>
 

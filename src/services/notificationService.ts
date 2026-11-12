@@ -202,7 +202,7 @@ class NotificationServiceManager {
   public formatWhatsAppPlanningMessage(
     plan: PlanningTask,
     techNama: string,
-    companyName: string = 'DPT-AlaDin RT/RW Net',
+    companyName: string = 'DigiTek RT/RW Net',
     appUrl?: string
   ): string {
     const currentAppUrl = appUrl || (typeof window !== 'undefined' ? window.location.origin : '');
@@ -316,7 +316,7 @@ class NotificationServiceManager {
   ): Promise<NotificationDeliveryResult[]> {
     const results: NotificationDeliveryResult[] = [];
     const targetIds = plan.targetTeknisiIds || [];
-    const appName = settings.namaPerusahaan || 'DPT AlaDin';
+    const appName = settings.namaPerusahaan || 'DigiTek';
 
     const targetEmps = allEmployees.filter(e => targetIds.includes(e.id));
 

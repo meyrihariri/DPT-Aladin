@@ -131,7 +131,7 @@ export const GOOGLE_SHEETS_SCHEMA = [
 ];
 
 export const GOOGLE_APPS_SCRIPT_CODE = `/**
- * Google Apps Script - DPT-AlaDin Web API & Google Drive Integration (Version 3.2 - Clean)
+ * Google Apps Script - DigiTek Web API & Google Drive Integration (Version 3.2 - Clean)
  * Fitur Aktif:
  * 1. doGet:
  *    - ping: Cek status koneksi Google Sheets & Google Drive
@@ -151,7 +151,7 @@ function doGet(e) {
   if (!action || action === 'ping') {
     return ContentService.createTextOutput(JSON.stringify({
       status: 'success',
-      message: 'Koneksi Database DPT-AlaDin Google Sheets & Google Drive Berhasil!',
+      message: 'Koneksi Database DigiTek Google Sheets & Google Drive Berhasil!',
       spreadsheetName: ss.getName(),
       timestamp: new Date().toISOString()
     })).setMimeType(ContentService.MimeType.JSON);
@@ -1636,7 +1636,7 @@ export function parsePengaturanFromSheetRows(rows: any[][]): Partial<AppSettings
 
     if (key === 'NamaPerusahaan') {
       const rawName = String(val || '').trim();
-      settingsObj.namaPerusahaan = /aladin\s*nusantara/i.test(rawName) ? 'DPT-AlaDin' : (rawName || 'DPT-AlaDin');
+      settingsObj.namaPerusahaan = /aladin\s*nusantara/i.test(rawName) ? 'DigiTek' : (rawName || 'DigiTek');
     }
     if (key === 'AlamatPerusahaan') settingsObj.alamatPerusahaan = String(val || '');
     if (key === 'LogoUrl') {

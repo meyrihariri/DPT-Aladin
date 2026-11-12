@@ -102,7 +102,7 @@ export async function generateJobHonorPdfReport(options: PdfReportOptions): Prom
 
   // 1. KOP PERUSAHAAN (Official Corporate Letterhead)
   let kopStartY = 12;
-  const companyName = settings?.namaPerusahaan || 'DPT AlaDin';
+  const companyName = settings?.namaPerusahaan || 'DigiTek';
   const companyAddress = settings?.alamatPerusahaan || 'Jl. Raya Merdeka No. 1945 Indonesia Raya';
 
   // Try loading company logo
@@ -585,7 +585,7 @@ function drawPageFooter(doc: jsPDF, pageWidth: number, pageHeight: number, margi
 
   // Left
   doc.text(
-    'Dokumen ini dicetak otomatis dan sah melalui Sistem Manajemen Operasional DPT AlaDin',
+    'Dokumen ini dicetak otomatis dan sah melalui Sistem Manajemen Operasional DigiTek',
     margin,
     footerY
   );
@@ -623,7 +623,7 @@ export async function generateIndividualSlipPdf(options: IndividualSlipPdfOption
 
   // 1. KOP SURAT RESMI PERUSAHAAN
   const kopY = 10;
-  const companyName = settings?.namaPerusahaan || 'DPT AlaDin';
+  const companyName = settings?.namaPerusahaan || 'DigiTek';
   const companyAddress = settings?.alamatPerusahaan || 'Jl. Raya Merdeka No. 1945 Indonesia Raya';
 
   let logoData: string | null = null;
@@ -686,7 +686,7 @@ export async function generateIndividualSlipPdf(options: IndividualSlipPdfOption
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(6.5);
   doc.setTextColor(148, 163, 184); // slate-400
-  doc.text('Sistem Penggajian DPT', pageWidth - margin, boxY + boxHeight + 4, { align: 'right' });
+  doc.text('Sistem Penggajian DigiTek', pageWidth - margin, boxY + boxHeight + 4, { align: 'right' });
 
   // Garis Kop Ganda
   const lineY = kopY + 18.5;
@@ -705,7 +705,7 @@ export async function generateIndividualSlipPdf(options: IndividualSlipPdfOption
   doc.text('SLIP GAJI & HONORARIUM TEKNISI', pageWidth / 2, titleY, { align: 'center' });
 
   const cleanPeriod = recap.periode || new Date().toISOString().slice(0, 7);
-  const docNo = `DPT/SLIP/${cleanPeriod.replace('-', '')}/${recap.teknisiId.replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase() || '001'}`;
+  const docNo = `DGK/SLIP/${cleanPeriod.replace('-', '')}/${recap.teknisiId.replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase() || '001'}`;
 
   // Format periode: "2026-09" -> "September 2026", atau tampilkan range jika sudah berformat range
   let formattedPeriode = cleanPeriod;
@@ -1080,7 +1080,7 @@ export async function generateIndividualSlipPdf(options: IndividualSlipPdfOption
   doc.setFontSize(6.2);
   doc.setTextColor(148, 163, 184);
   doc.text(
-    'Catatan: Slip gaji ini adalah dokumen sah yang diterbitkan secara komputerisasi oleh sistem DPT AlaDin dan tidak memerlukan cap basah jika telah ditandatangani.',
+    'Catatan: Slip gaji ini adalah dokumen sah yang diterbitkan secara komputerisasi oleh sistem DigiTek dan tidak memerlukan cap basah jika telah ditandatangani.',
     pageWidth / 2,
     footerNoteY + 1.5,
     { align: 'center' }

@@ -130,19 +130,16 @@ const HeaderComponent: React.FC<HeaderProps> = ({
         </button>
 
         <div className="flex items-center space-x-3">
-          {logoUrl ? (
-            <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 overflow-hidden p-0.5 shadow-xs flex items-center justify-center">
-              <img src={logoUrl} alt="Logo Perusahaan" className="w-full h-full object-contain" />
-            </div>
-          ) : (
-            <div className="w-8 h-8 rounded-lg bg-maroon-800 text-white flex items-center justify-center font-extrabold text-base shadow-xs tracking-tight">
-              A
-            </div>
-          )}
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white border border-slate-200 overflow-hidden p-0.5 shadow-xs flex items-center justify-center shrink-0">
+            <img src="/pwa-512x512.png" alt="Logo DigiTek" className="w-full h-full object-contain" />
+          </div>
           <div>
             <h1 className="font-extrabold text-slate-900 tracking-tight text-sm sm:text-base leading-none">
-              DPT-AlaDin
+              DigiTek
             </h1>
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight mt-0.5">
+              Digitalisasi Gaji &amp; Pekerjaan Teknisi
+            </p>
           </div>
         </div>
       </div>

@@ -23,7 +23,7 @@ export const OfficialSlipGajiDocument: React.FC<OfficialSlipGajiDocumentProps> =
   selectedServerName,
   slipSignInfo
 }) => {
-  const companyName = settings?.namaPerusahaan || 'DPT AlaDin';
+  const companyName = settings?.namaPerusahaan || 'DigiTek';
   const companyAddress = settings?.alamatPerusahaan || 'Jl. Raya Merdeka No. 1945 Indonesia Raya';
   const cleanPeriod = recap.periode || new Date().toISOString().slice(0, 7);
 
@@ -50,7 +50,7 @@ export const OfficialSlipGajiDocument: React.FC<OfficialSlipGajiDocumentProps> =
     year: 'numeric'
   });
 
-  const docNo = `DPT/SLIP/${cleanPeriod.replace('-', '')}/${recap.teknisiId.replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase() || '001'}`;
+  const docNo = `DGK/SLIP/${cleanPeriod.replace('-', '')}/${recap.teknisiId.replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase() || '001'}`;
 
   // Filter server name label
   const serverScopeLabel = React.useMemo(() => {
@@ -127,8 +127,8 @@ export const OfficialSlipGajiDocument: React.FC<OfficialSlipGajiDocumentProps> =
             </div>
           ) : (
             <div className="w-14 h-14 bg-[#800020] text-white rounded-lg flex flex-col items-center justify-center font-black shrink-0 tracking-wider">
-              <span className="text-base leading-none">ALA</span>
-              <span className="text-[10px] text-amber-300 leading-tight">DIN</span>
+              <span className="text-base leading-none">DIGI</span>
+              <span className="text-[10px] text-amber-300 leading-tight">TEK</span>
             </div>
           )}
 
@@ -152,7 +152,7 @@ export const OfficialSlipGajiDocument: React.FC<OfficialSlipGajiDocumentProps> =
           <span className="inline-block px-2.5 py-1 bg-slate-100 border border-slate-300 rounded text-[10px] font-mono font-bold text-slate-700">
             DOKUMEN RESMI
           </span>
-          <p className="text-[9px] text-slate-400 mt-1">Sistem Penggajian DPT</p>
+          <p className="text-[9px] text-slate-400 mt-1">Sistem Penggajian DigiTek</p>
         </div>
       </div>
       <div className="h-0.5 bg-slate-200 mb-4" />
@@ -368,7 +368,7 @@ export const OfficialSlipGajiDocument: React.FC<OfficialSlipGajiDocumentProps> =
       {/* 8. CATATAN & FOOTER RESMI */}
       <div className="mt-8 pt-2 border-t border-slate-200 text-center">
         <p className="text-[9px] text-slate-400 italic">
-          Catatan: Slip gaji ini adalah dokumen sah yang diterbitkan secara komputerisasi oleh sistem DPT AlaDin dan tidak memerlukan cap basah jika telah ditandatangani.
+          Catatan: Slip gaji ini adalah dokumen sah yang diterbitkan secara komputerisasi oleh sistem DigiTek dan tidak memerlukan cap basah jika telah ditandatangani.
         </p>
       </div>
     </div>

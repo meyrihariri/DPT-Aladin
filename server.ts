@@ -87,33 +87,31 @@ async function fetchBufferWithRedirects(urlStr: string, maxRedirects = 5): Promi
   });
 }
 
-// Synchronizes and generates all PWA and desktop icons from the company logo
-async function syncAppLogo(customLogoUrl?: string) {
+// Synchronizes and generates all PWA and desktop icons from the official DigiTek logo
+async function syncAppLogo() {
   try {
-    const state = readServerState();
-    const logoUrl = customLogoUrl || state?.settings?.logoUrl;
-    if (!logoUrl) return;
-
-    const buffer = await fetchBufferWithRedirects(logoUrl);
-    if (!buffer || buffer.length === 0) return;
-
     const publicDir = path.join(process.cwd(), 'public');
+    const digitekLogoPath = path.join(publicDir, 'logo-digitek.png');
+    if (!fs.existsSync(digitekLogoPath)) return;
+
+    const buffer = fs.readFileSync(digitekLogoPath);
+    if (!buffer || buffer.length === 0) return;
 
     // 512x512 PNG
     await sharp(buffer)
-      .resize(512, 512, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+      .resize(512, 512, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
       .png()
       .toFile(path.join(publicDir, 'pwa-512x512.png'));
 
     // 192x192 PNG
     await sharp(buffer)
-      .resize(192, 192, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+      .resize(192, 192, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
       .png()
       .toFile(path.join(publicDir, 'pwa-192x192.png'));
 
     // Maskable 512x512 PNG
     await sharp(buffer)
-      .resize(410, 410, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+      .resize(410, 410, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
       .extend({
         top: 51,
         bottom: 51,
@@ -126,7 +124,7 @@ async function syncAppLogo(customLogoUrl?: string) {
 
     // Apple touch icon 180x180
     await sharp(buffer)
-      .resize(180, 180, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+      .resize(180, 180, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
       .png()
       .toFile(path.join(publicDir, 'apple-touch-icon.png'));
 
@@ -172,14 +170,14 @@ app.get('/mobile-screenshot.png', (req, res) => serveAppLogo(req, res, 'mobile-s
 
 // Dynamic Web App Manifest
 const serveManifest = (req: express.Request, res: express.Response) => {
-  const appName = 'DPT-AlaDin - Manajemen Pekerjaan & Honor Teknisi';
-  const shortName = 'DPT-AlaDin';
+  const appName = 'DigiTek - Digitalisasi Gaji & Pekerjaan Teknisi';
+  const shortName = 'DigiTek';
   
   const manifest = {
     id: '/',
     short_name: shortName,
     name: appName,
-    description: 'Aplikasi Manajemen Pekerjaan & Honor Teknisi RT/RW Net',
+    description: 'Digitalisasi Gaji & Pekerjaan Teknisi',
     icons: [
       {
         src: '/pwa-512x512.png',
@@ -211,14 +209,14 @@ const serveManifest = (req: express.Request, res: express.Response) => {
         sizes: '1280x720',
         type: 'image/png',
         form_factor: 'wide',
-        label: 'DPT AlaDin Desktop Dashboard'
+        label: 'DigiTek Desktop Dashboard'
       },
       {
         src: '/mobile-screenshot.png',
         sizes: '640x1136',
         type: 'image/png',
         form_factor: 'narrow',
-        label: 'DPT AlaDin Mobile Teknisi'
+        label: 'DigiTek Mobile Teknisi'
       }
     ],
     shortcuts: [
@@ -593,11 +591,6 @@ app.post('/api/settings', (req, res) => {
     };
 
     writeServerState(updatedState);
-
-    // If logoUrl was updated, trigger background icon re-generation
-    if (newSettings.logoUrl && newSettings.logoUrl !== currentState?.settings?.logoUrl) {
-      syncAppLogo(newSettings.logoUrl).catch(() => {});
-    }
 
     res.json({ success: true, settings: updatedState.settings });
   } catch (err: any) {

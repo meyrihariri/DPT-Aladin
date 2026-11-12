@@ -782,7 +782,7 @@ const AbsenManualViewComponent: React.FC<AbsenManualViewProps> = ({
                 </h4>
               </div>
               <p className="text-xs text-white/90 leading-relaxed">
-                Di sistem DPT-AlaDin, teknisi <strong>wajib memiliki data Absen Pulang</strong> pada tanggal pekerjaan agar honor pekerjaan (pokok, titik, kabel, & lembur) terhitung.
+                Di sistem DigiTek, teknisi <strong>wajib memiliki data Absen Pulang</strong> pada tanggal pekerjaan agar honor pekerjaan (pokok, titik, kabel, & lembur) terhitung.
               </p>
               <div className="p-3 bg-black/15 rounded-xl text-[11px] space-y-1">
                 <p className="font-bold text-amber-100">Aturan Otomatis Absen Manual Admin:</p>
