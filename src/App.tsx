@@ -24,7 +24,7 @@ import { Header } from './components/Header';
 import { Sidebar, NavView } from './components/Sidebar';
 import { BottomNav } from './components/BottomNav';
 import { LoginModal } from './components/LoginModal';
-import { MigrationNoticeModal, isMigrationNoticeActive } from './components/MigrationNoticeModal';
+import { MigrationNoticeModal } from './components/MigrationNoticeModal';
 import { DashboardView } from './views/DashboardView';
 import { MasterDataView } from './views/MasterDataView';
 import { MasterPekerjaanView } from './views/MasterPekerjaanView';
@@ -136,7 +136,6 @@ export default function App() {
   });
 
   const [isBootstrapLoaded, setIsBootstrapLoaded] = useState(false);
-  const [showMigrationNotice, setShowMigrationNotice] = useState(false);
 
   // Maroon theme loading overlay state for startup and menu navigation
   const [loadingOverlay, setLoadingOverlay] = useState<{
@@ -232,7 +231,6 @@ export default function App() {
     }
     setCurrentUser(null);
     StorageService.saveCurrentUser(null);
-    setShowMigrationNotice(false);
     setIsSidebarOpen(false);
     if (reasonNotice) {
       showAppAlert({
@@ -1233,10 +1231,6 @@ export default function App() {
     });
 
     handleSelectView(user.role === 'Teknisi' ? 'teknisi_dashboard' : 'dashboard');
-
-    if (isMigrationNoticeActive()) {
-      setShowMigrationNotice(true);
-    }
 
     // Immediately send presence heartbeat to server so technician is online right away
     StorageService.sendPresenceHeartbeat({
@@ -2984,13 +2978,8 @@ export default function App() {
         onDismiss={() => setLoadingOverlay(prev => ({ ...prev, isOpen: false }))}
       />
 
-      {/* Post-Login Migration & Closure Notice Modal (Active until 31 Dec 2026 23:59:59) */}
-      {currentUser && (
-        <MigrationNoticeModal
-          isOpen={showMigrationNotice}
-          onClose={() => setShowMigrationNotice(false)}
-        />
-      )}
+      {/* Application Closure & Redirect Notice Modal (Shown immediately on app open before login) */}
+      <MigrationNoticeModal isOpen={true} />
 
       {/* Global Modern App Dialog */}
       <AppDialog />
